@@ -1,0 +1,157 @@
+@startuml
+title Ролевая модель доступа к Kubernetes - PropDevelopment
+
+' =================== АКТОРЫ ===================
+actor "Администратор кластера\n(SRE/DevOps)" as ClusterAdmin
+actor "DevOps инженер" as DevOpsEng
+actor "Руководитель IT" as ITManager
+actor "Инженер по эксплуатации" as OpsEng
+actor "Разработчик" as Developer
+actor "Бизнес-аналитик" as BusinessAnalyst
+actor "Менеджер" as Manager
+actor "Специалист по ИБ" as SecuritySpec
+
+' =================== ГРУППЫ RBAC ===================
+rectangle "Привилегированные группы" {
+  card "cluster-admins" as ClusterAdminsGroup
+  card "security-admins" as SecurityAdminsGroup
+  card "devops-team" as DevOpsTeamGroup
+}
+
+rectangle "Группы доступа по доменам" {
+  card "sales-domain-team" as SalesTeam
+  card "hcs-domain-team" as HCSTeam
+  card "finance-domain-team" as FinanceTeam
+  card "data-domain-team" as DataTeam
+}
+
+rectangle "Группы мониторинга" {
+  card "viewers-all" as ViewersAll
+  card "namespace-viewers" as NamespaceViewers
+}
+
+' =================== РОЛИ ===================
+package "Cluster-wide роли" {
+  card "cluster-admin" as RoleClusterAdmin
+  card "security-admin" as RoleSecurityAdmin
+  card "cluster-viewer" as RoleClusterViewer
+  card "devops-engineer" as RoleDevOps
+}
+
+package "Namespace роли" {
+  card "namespace-admin" as RoleNamespaceAdmin
+  card "namespace-developer" as RoleNamespaceDev
+  card "namespace-viewer" as RoleNamespaceViewer
+  card "ci-cd-bot" as RoleCICD
+}
+
+' =================== ПРИВЯЗКИ РОЛЕЙ ===================
+rectangle "ClusterRoleBindings" {
+  ClusterAdminsGroup -d-> RoleClusterAdmin : полный доступ
+  SecurityAdminsGroup -d-> RoleSecurityAdmin : доступ к секретам
+  DevOpsTeamGroup -d-> RoleDevOps : настройка инфраструктуры
+  ViewersAll -d-> RoleClusterViewer : просмотр всех NS
+}
+
+rectangle "RoleBindings (по namespace)" {
+  rectangle "namespace: sales" {
+    SalesTeam -d-> RoleNamespaceAdmin : полный доступ в NS
+  }
+  
+  rectangle "namespace: hcs" {
+    HCSTeam -d-> RoleNamespaceAdmin : полный доступ в NS
+  }
+  
+  rectangle "namespace: finance" {
+    FinanceTeam -d-> RoleNamespaceAdmin : полный доступ в NS
+    RoleCICD -d-> RoleNamespaceDev : CI/CD доступ
+  }
+  
+  rectangle "namespace: data" {
+    DataTeam -d-> RoleNamespaceAdmin : полный доступ в NS
+  }
+  
+  rectangle "namespace: shared" {
+    NamespaceViewers -d-> RoleNamespaceViewer : read-only доступ
+  }
+}
+
+' =================== СВЯЗИ АКТОРОВ С ГРУППАМИ ===================
+ClusterAdmin --> ClusterAdminsGroup
+SecuritySpec --> SecurityAdminsGroup
+DevOpsEng --> DevOpsTeamGroup
+ITManager --> ViewersAll
+
+' Функциональные команды (по доменам)
+Developer --> SalesTeam
+Developer --> HCSTeam
+Developer --> FinanceTeam
+Developer --> DataTeam
+
+OpsEng --> SalesTeam
+OpsEng --> HCSTeam
+OpsEng --> FinanceTeam
+OpsEng --> DataTeam
+
+BusinessAnalyst --> NamespaceViewers
+Manager --> NamespaceViewers
+
+' =================== ОПИСАНИЕ ПРАВ ===================
+note right of RoleClusterAdmin
+  **cluster-admin:**
+  - Полный доступ ко всем ресурсам
+  - Создание/удаление namespace
+  - Управление Node
+  - Доступ ко всем секретам
+end note
+
+note right of RoleSecurityAdmin
+  **security-admin:**
+  - Чтение всех секретов
+  - Аудит событий безопасности
+  - Проверка PodSecurityPolicy
+  - Доступ к журналам аутентификации
+end note
+
+note right of RoleDevOps
+  **devops-engineer:**
+  - Управление Ingress, StorageClass
+  - Настройка NetworkPolicy
+  - Управление PersistentVolume
+  - Мониторинг ресурсов
+end note
+
+note right of RoleNamespaceAdmin
+  **namespace-admin (в своём NS):**
+  - Полный доступ к ресурсам NS
+  - Управление Deployment, Service
+  - Чтение/запись ConfigMap
+  - Ограниченный доступ к секретам
+end note
+
+note right of RoleClusterViewer
+  **cluster-viewer:**
+  - Только чтение всех NS
+  - Просмотр Pod, Deployment
+  - Чтение логов
+  - Нет доступа к секретам
+end note
+
+note right of RoleNamespaceViewer
+  **namespace-viewer:**
+  - Только чтение в shared NS
+  - Просмотр статуса сервисов
+  - Чтение логов приложений
+end note
+
+' =================== КЛЮЧЕВЫЕ ПРИНЦИПЫ ===================
+legend right
+  **Принципы RBAC модели:**
+  1. Минимальные привилегии
+  2. Разделение по доменам бизнеса
+  3. Изоляция namespace
+  4. Аудит доступа к секретам
+  5. Отдельный доступ для ИБ
+end legend
+
+@enduml

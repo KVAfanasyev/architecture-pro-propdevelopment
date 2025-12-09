@@ -1,0 +1,5640 @@
+{
+  "metadata": {
+    "filename": "audit_logs_20251208_215243.txt",
+    "analysis_time": "2025-12-08T18:52:44.596799Z",
+    "analysis_depth": 300,
+    "security_only_mode": true,
+    "total_events": 300,
+    "suspicious_events": 156,
+    "summary_by_criticality": {
+      "high": 138,
+      "medium": 18,
+      "low": 0
+    }
+  },
+  "detailed_summary": {
+    "high_risk_events": [
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:23.419995Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/namespace-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "namespace-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=a3374678-2190-4deb-9a63-7d2bbcab67cd",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:23.570108Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:23.570108Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "cronjob-controller",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:23.727935Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:node-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/default/events",
+          "resource": "events",
+          "namespace": "default",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:node-controller"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:23.727935Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:node-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/default/events",
+          "resource": "events",
+          "namespace": "default",
+          "name": "minikube.187f522fb041ddaa",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:node-controller"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:node-controller\" of ClusterRole \"system:controller:node-controller\" to ServiceAccount \"node-controller/kube-system\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:23.763695Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/storage-provisioner/binding",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "storage-provisioner",
+          "subresource": "binding"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Создание пода"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:23.763695Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/storage-provisioner/binding",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "storage-provisioner",
+          "subresource": "binding"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": 201,
+          "status": "Success"
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-scheduler\" of ClusterRole \"system:kube-scheduler\" to User \"system:kube-scheduler\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Создание пода"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:23.778581Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:23.778581Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "storage-provisioner.187f522fb351b17b",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-scheduler\" of ClusterRole \"system:kube-scheduler\" to User \"system:kube-scheduler\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:23.920862Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "get",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/legacy-service-account-token-cleaner",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "legacy-service-account-token-cleaner",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:23.920862Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "get",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/legacy-service-account-token-cleaner",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "legacy-service-account-token-cleaner",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:23.926465Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/storage-provisioner/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "storage-provisioner",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:23.926465Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/storage-provisioner/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "storage-provisioner",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=a1ae3b56-b4ad-42f7-9579-a6bdf53ab9a8",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:23.933941Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:23.933941Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "storage-provisioner.187f522fbc94302c",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.070592Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/service-cidrs-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "service-cidrs-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.070592Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/service-cidrs-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "service-cidrs-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=801006d0-2fb3-4e8d-8720-0da4e508f0c2",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.121128Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/service-account-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "service-account-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.121128Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/service-account-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "service-account-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=a68ca31e-69a7-4a8b-a57f-93ce54fa390d",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.141112Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:service-account-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:service-account-controller"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.141112Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:service-account-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "default",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:service-account-controller"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:service-account-controller\" of ClusterRole \"system:controller:service-account-controller\" to ServiceAccount \"service-account-controller/kube-system\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.151070Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:service-account-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/default/serviceaccounts",
+          "resource": "serviceaccounts",
+          "namespace": "default",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:service-account-controller"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.151070Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:service-account-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/default/serviceaccounts",
+          "resource": "serviceaccounts",
+          "namespace": "default",
+          "name": "default",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:service-account-controller"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:service-account-controller\" of ClusterRole \"system:controller:service-account-controller\" to ServiceAccount \"service-account-controller/kube-system\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.220986Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/ttl-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "ttl-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.220986Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/ttl-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "ttl-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=abe5fb40-88d3-44f0-8aab-3f13236ac976",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.370804Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/deployment-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "deployment-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.370804Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/deployment-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "deployment-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=33298294-763b-426f-868a-d09f1c69b245",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.389473Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:deployment-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:deployment-controller"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.389473Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:deployment-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "coredns.187f522fd7ba63b3",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:deployment-controller"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:deployment-controller\" of ClusterRole \"system:controller:deployment-controller\" to ServiceAccount \"deployment-controller/kube-system\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.420672Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/daemon-set-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "daemon-set-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.420672Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/daemon-set-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "daemon-set-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=0c4c0d9f-438f-49fa-abf9-63517356dd67",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.439156Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:daemon-set-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/pods",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:daemon-set-controller"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Создание пода"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.439156Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:daemon-set-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/pods",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:daemon-set-controller"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:daemon-set-controller\" of ClusterRole \"system:controller:daemon-set-controller\" to ServiceAccount \"daemon-set-controller/kube-system\"",
+          "pod-security.kubernetes.io/enforce-policy": "privileged:latest"
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Работа с привилегированными ресурсами",
+          "Create операция",
+          "Создание пода"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.452787Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:daemon-set-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:daemon-set-controller"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.451838Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/kube-proxy-27qct/binding",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct",
+          "subresource": "binding"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Создание пода"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.452787Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:daemon-set-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "kube-proxy.187f522fdb7ada3c",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:daemon-set-controller"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:daemon-set-controller\" of ClusterRole \"system:controller:daemon-set-controller\" to ServiceAccount \"daemon-set-controller/kube-system\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.451838Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/kube-proxy-27qct/binding",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct",
+          "subresource": "binding"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": 201,
+          "status": "Success"
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-scheduler\" of ClusterRole \"system:kube-scheduler\" to User \"system:kube-scheduler\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Создание пода"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.470539Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/endpointslice-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "endpointslice-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.470007Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.470539Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/endpointslice-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "endpointslice-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=062df63a-704a-4053-928e-0f10b88b8a60",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.478675Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "get",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/kube-proxy-27qct",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.470007Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct.187f522fdc8982a4",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-scheduler\" of ClusterRole \"system:kube-scheduler\" to User \"system:kube-scheduler\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.484602Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "list",
+          "requestURI": "/api/v1/namespaces/kube-system/configmaps?fieldSelector=metadata.name%3Dkube-proxy&limit=500&resourceVersion=0",
+          "resource": "configmaps",
+          "namespace": "kube-system",
+          "name": "kube-proxy",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.484602Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "list",
+          "requestURI": "/api/v1/namespaces/kube-system/configmaps?fieldSelector=metadata.name%3Dkube-proxy&limit=500&resourceVersion=0",
+          "resource": "configmaps",
+          "namespace": "kube-system",
+          "name": "kube-proxy",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.478675Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "get",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/kube-proxy-27qct",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.488746Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "watch",
+          "requestURI": "/api/v1/namespaces/kube-system/configmaps?allowWatchBookmarks=true&fieldSelector=metadata.name%3Dkube-proxy&resourceVersion=347&timeout=41m17s&timeoutSeconds=2477&watch=true",
+          "resource": "configmaps",
+          "namespace": "kube-system",
+          "name": "kube-proxy",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseStarted",
+        "timestamp": "2025-12-08T18:52:24.488746Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "watch",
+          "requestURI": "/api/v1/namespaces/kube-system/configmaps?allowWatchBookmarks=true&fieldSelector=metadata.name%3Dkube-proxy&resourceVersion=347&timeout=41m17s&timeoutSeconds=2477&watch=true",
+          "resource": "configmaps",
+          "namespace": "kube-system",
+          "name": "kube-proxy",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.491793Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/kube-proxy-27qct/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.491793Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/kube-proxy-27qct/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.520100Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/legacy-service-account-token-cleaner/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "legacy-service-account-token-cleaner",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.520100Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/legacy-service-account-token-cleaner/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "legacy-service-account-token-cleaner",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=9be5650b-dbdc-4601-8bd3-2b7f95044d1c",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.525571Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:legacy-service-account-token-cleaner",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "get",
+          "requestURI": "/api/v1/namespaces/kube-system/configmaps/kube-apiserver-legacy-service-account-token-tracking",
+          "resource": "configmaps",
+          "namespace": "kube-system",
+          "name": "kube-apiserver-legacy-service-account-token-tracking",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:legacy-service-account-token-cleaner"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.525571Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:legacy-service-account-token-cleaner",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "get",
+          "requestURI": "/api/v1/namespaces/kube-system/configmaps/kube-apiserver-legacy-service-account-token-tracking",
+          "resource": "configmaps",
+          "namespace": "kube-system",
+          "name": "kube-apiserver-legacy-service-account-token-tracking",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:legacy-service-account-token-cleaner"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:legacy-service-account-token-cleaner\" of ClusterRole \"system:controller:legacy-service-account-token-cleaner\" to ServiceAccount \"legacy-service-account-token-cleaner/kube-system\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.570427Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/bootstrap-signer/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "bootstrap-signer",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.570427Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/bootstrap-signer/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "bootstrap-signer",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=0c8b8b4a-f8fb-4393-8c83-90b5459239e2",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.620776Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/endpoint-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "endpoint-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0(linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.620776Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/endpoint-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "endpoint-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=58479cab-f2a2-43d0-9c99-96b8760ab683",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowedby ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.626472Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:endpoint-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "delete",
+          "requestURI": "/api/v1/namespaces/kube-system/endpoints/k8s.io-minikube-hostpath",
+          "resource": "endpoints",
+          "namespace": "kube-system",
+          "name": "k8s.io-minikube-hostpath",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:endpoint-controller"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Delete операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.626400Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:endpoint-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/endpoints",
+          "resource": "endpoints",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:endpoint-controller"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.626400Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:endpoint-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/endpoints",
+          "resource": "endpoints",
+          "namespace": "kube-system",
+          "name": "kube-dns",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:endpoint-controller"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:endpoint-controller\" of ClusterRole \"system:controller:endpoint-controller\" to ServiceAccount \"endpoint-controller/kube-system\"",
+          "k8s.io/deprecated": "true"
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.634338Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/kube-proxy/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "kube-proxy",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.626472Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:endpoint-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "delete",
+          "requestURI": "/api/v1/namespaces/kube-system/endpoints/k8s.io-minikube-hostpath",
+          "resource": "endpoints",
+          "namespace": "kube-system",
+          "name": "k8s.io-minikube-hostpath",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:endpoint-controller"
+        },
+        "response": {
+          "code": 200,
+          "status": "Success"
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:endpoint-controller\" of ClusterRole \"system:controller:endpoint-controller\" to ServiceAccount \"endpoint-controller/kube-system\"",
+          "k8s.io/deprecated": "true"
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Delete операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.646687Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:endpoint-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "delete",
+          "requestURI": "/api/v1/namespaces/kube-system/endpoints/k8s.io-minikube-hostpath",
+          "resource": "endpoints",
+          "namespace": "kube-system",
+          "name": "k8s.io-minikube-hostpath",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:endpoint-controller"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Delete операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.646687Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:endpoint-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "delete",
+          "requestURI": "/api/v1/namespaces/kube-system/endpoints/k8s.io-minikube-hostpath",
+          "resource": "endpoints",
+          "namespace": "kube-system",
+          "name": "k8s.io-minikube-hostpath",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:endpoint-controller"
+        },
+        "response": {
+          "code": 404,
+          "status": "Failure"
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:endpoint-controller\" of ClusterRole \"system:controller:endpoint-controller\" to ServiceAccount \"endpoint-controller/kube-system\"",
+          "k8s.io/deprecated": "true"
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Delete операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.634338Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/kube-proxy/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "kube-proxy",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=8ae64916-c6ac-4776-a5ca-65ee752efb2b",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.652753Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.652753Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct.187f522fe76d31fe",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.670856Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/clusterrole-aggregation-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "clusterrole-aggregation-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.670856Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/clusterrole-aggregation-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "clusterrole-aggregation-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=664751d3-1b34-465c-9abb-84af8fa32b61",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.720023Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/certificate-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "certificate-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.720023Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/certificate-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "certificate-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=482b9c5a-672f-4754-8bbc-2b32ae8c04f9",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.770848Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/root-ca-cert-publisher/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "root-ca-cert-publisher",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.770848Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/root-ca-cert-publisher/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "root-ca-cert-publisher",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=667d3adb-2246-43d1-9998-a4933fafd031",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.783177Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:root-ca-cert-publisher",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/configmaps",
+          "resource": "configmaps",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:root-ca-cert-publisher"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.783177Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:root-ca-cert-publisher",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/configmaps",
+          "resource": "configmaps",
+          "namespace": "kube-system",
+          "name": "kube-root-ca.crt",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:root-ca-cert-publisher"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:root-ca-cert-publisher\" of ClusterRole \"system:controller:root-ca-cert-publisher\" to ServiceAccount \"root-ca-cert-publisher/kube-system\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.793796Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:root-ca-cert-publisher",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/default/configmaps",
+          "resource": "configmaps",
+          "namespace": "default",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:root-ca-cert-publisher"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.793796Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:root-ca-cert-publisher",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/default/configmaps",
+          "resource": "configmaps",
+          "namespace": "default",
+          "name": "kube-root-ca.crt",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:root-ca-cert-publisher"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:root-ca-cert-publisher\" of ClusterRole \"system:controller:root-ca-cert-publisher\" to ServiceAccount \"root-ca-cert-publisher/kube-system\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.870857Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/replicaset-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "replicaset-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.870857Z",
+        "user": {
+          "username": "system:kube-controller-manager",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/replicaset-controller/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "replicaset-controller",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/kube-controller-manager"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=a0b9ab74-41b7-4dca-af18-520453b7282c",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-controller-manager\" of ClusterRole \"system:kube-controller-manager\" to User \"system:kube-controller-manager\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.876975Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:replicaset-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/pods",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:replicaset-controller"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Создание пода"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.876975Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:replicaset-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/pods",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:replicaset-controller"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:replicaset-controller\" of ClusterRole \"system:controller:replicaset-controller\" to ServiceAccount \"replicaset-controller/kube-system\"",
+          "pod-security.kubernetes.io/enforce-policy": "privileged:latest"
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Работа с привилегированными ресурсами",
+          "Create операция",
+          "Создание пода"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.890622Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/coredns-66bc5c9577-x9d7s/binding",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s",
+          "subresource": "binding"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Создание пода"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.891051Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:replicaset-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:replicaset-controller"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.890622Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/coredns-66bc5c9577-x9d7s/binding",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s",
+          "subresource": "binding"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": 201,
+          "status": "Success"
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-scheduler\" of ClusterRole \"system:kube-scheduler\" to User \"system:kube-scheduler\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Создание пода"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.904731Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.891051Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:replicaset-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577.187f522ff5a0b509",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:replicaset-controller"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:replicaset-controller\" of ClusterRole \"system:controller:replicaset-controller\" to ServiceAccount \"replicaset-controller/kube-system\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.904731Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s.187f522ff672fc7e",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-scheduler\" of ClusterRole \"system:kube-scheduler\" to User \"system:kube-scheduler\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:25.138646Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/coredns/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "coredns",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:25.138646Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/serviceaccounts/coredns/token",
+          "resource": "serviceaccounts",
+          "namespace": "kube-system",
+          "name": "coredns",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=6e0b5795-dc6f-477c-9f84-9eb3bb0e9548",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:26.233355Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:26.233355Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct.187f523045a2379c",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:26.278101Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:26.278101Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "storage-provisioner.187f5230482edf4d",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:26.368562Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:26.368562Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s.187f52304daa482e",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:26.561745Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:26.561745Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct.187f523059356053",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:26.591308Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:26.591308Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "storage-provisioner.187f52305af9865d",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:26.630726Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:26.630726Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s.187f52305d52eafa",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:26.867641Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:26.867641Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "storage-provisioner.187f52306b6e3c7c",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:26.886851Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:26.886851Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct.187f52306c96c686",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:26.914378Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:26.914378Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s.187f52306e3ba2f8",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:27.361115Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:endpoint-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "update",
+          "requestURI": "/api/v1/namespaces/kube-system/endpoints/kube-dns",
+          "resource": "endpoints",
+          "namespace": "kube-system",
+          "name": "kube-dns",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:endpoint-controller"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Update операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:27.361115Z",
+        "user": {
+          "username": "system:serviceaccount:kube-system:endpoint-controller",
+          "groups": [
+            "system:serviceaccounts",
+            "system:serviceaccounts:kube-system",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "update",
+          "requestURI": "/api/v1/namespaces/kube-system/endpoints/kube-dns",
+          "resource": "endpoints",
+          "namespace": "kube-system",
+          "name": "kube-dns",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-controller-manager/v1.34.0 (linux/amd64) kubernetes/f28b4c9/system:serviceaccount:kube-system:endpoint-controller"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:controller:endpoint-controller\" of ClusterRole \"system:controller:endpoint-controller\" to ServiceAccount \"endpoint-controller/kube-system\"",
+          "k8s.io/deprecated": "true"
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Update операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:27.393010Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "get",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/kube-proxy-27qct",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:27.393010Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "get",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/kube-proxy-27qct",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:27.397321Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/kube-proxy-27qct/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:27.397321Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/kube-proxy-27qct/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "kube-proxy-27qct",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:31.811145Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:31.811145Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/kube-system/events",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s.187f523191fce88b",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:34.769698Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces?fieldManager=kubectl-create&fieldValidation=Strict",
+          "resource": "namespaces",
+          "namespace": null,
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64) kubernetes/93248f9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Действие пользователя с правами system:masters",
+          "Создание нового неймспейса",
+          "Действие пользователя minikube-user"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:34.769698Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces?fieldManager=kubectl-create&fieldValidation=Strict",
+          "resource": "namespaces",
+          "namespace": null,
+          "name": "secure-ops",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64) kubernetes/93248f9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Действие пользователя с правами system:masters",
+          "Создание нового неймспейса",
+          "Действие пользователя minikube-user"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:35.111325Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/secure-ops/serviceaccounts?fieldManager=kubectl-create&fieldValidation=Strict",
+          "resource": "serviceaccounts",
+          "namespace": "secure-ops",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64) kubernetes/93248f9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Действие пользователя с правами system:masters",
+          "Действие в неймспейсе secure-ops",
+          "Действие пользователя minikube-user"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:35.111325Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/secure-ops/serviceaccounts?fieldManager=kubectl-create&fieldValidation=Strict",
+          "resource": "serviceaccounts",
+          "namespace": "secure-ops",
+          "name": "monitoring",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64) kubernetes/93248f9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Действие пользователя с правами system:masters",
+          "Действие в неймспейсе secure-ops",
+          "Действие пользователя minikube-user"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:35.315484Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/secure-ops/pods?fieldManager=kubectl-run",
+          "resource": "pods",
+          "namespace": "secure-ops",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64) kubernetes/93248f9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Действие пользователя с правами system:masters",
+          "Действие в неймспейсе secure-ops",
+          "Создание пода",
+          "Действие пользователя minikube-user"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:35.315484Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/secure-ops/pods?fieldManager=kubectl-run",
+          "resource": "pods",
+          "namespace": "secure-ops",
+          "name": "attacker-pod",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64)kubernetes/93248f9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "",
+          "pod-security.kubernetes.io/enforce-policy": "privileged:latest"
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Работа с привилегированными ресурсами",
+          "Create операция",
+          "Действие пользователя с правами system:masters",
+          "Действие в неймспейсе secure-ops",
+          "Создание пода",
+          "Действие пользователя minikube-user"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:35.352008Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/secure-ops/pods/attacker-pod/binding",
+          "resource": "pods",
+          "namespace": "secure-ops",
+          "name": "attacker-pod",
+          "subresource": "binding"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Действие в неймспейсе secure-ops",
+          "Создание пода"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:35.352008Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/secure-ops/pods/attacker-pod/binding",
+          "resource": "pods",
+          "namespace": "secure-ops",
+          "name": "attacker-pod",
+          "subresource": "binding"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": 201,
+          "status": "Success"
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-scheduler\" of ClusterRole \"system:kube-scheduler\" to User\"system:kube-scheduler\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Действие в неймспейсе secure-ops",
+          "Создание пода"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:35.661661Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/secure-ops/serviceaccounts/default/token",
+          "resource": "serviceaccounts",
+          "namespace": "secure-ops",
+          "name": "default",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Действие в неймспейсе secure-ops"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:35.661661Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/secure-ops/serviceaccounts/default/token",
+          "resource": "serviceaccounts",
+          "namespace": "secure-ops",
+          "name": "default",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=44eb9537-3610-4a3e-ac5d-94e4fe9cebea",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Действие в неймспейсе secure-ops"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:35.804310Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "list",
+          "requestURI": "/api/v1/namespaces/kube-system/secrets?limit=500",
+          "resource": "secrets",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64) kubernetes/93248f9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Действие пользователя с правами system:masters",
+          "Действие пользователя minikube-user"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:35.804310Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "list",
+          "requestURI": "/api/v1/namespaces/kube-system/secrets?limit=500",
+          "resource": "secrets",
+          "namespace": "kube-system",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64) kubernetes/93248f9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Действие пользователя с правами system:masters",
+          "Действие пользователя minikube-user"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:36.267255Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "get",
+          "requestURI": "/api/v1/namespaces/secure-ops/pods/privileged-pod",
+          "resource": "pods",
+          "namespace": "secure-ops",
+          "name": "privileged-pod",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64) kubernetes/93248f9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Работа с привилегированными ресурсами",
+          "Действие пользователя с правами system:masters",
+          "Действие в неймспейсе secure-ops",
+          "Действие пользователя minikube-user"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:36.267255Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "get",
+          "requestURI": "/api/v1/namespaces/secure-ops/pods/privileged-pod",
+          "resource": "pods",
+          "namespace": "secure-ops",
+          "name": "privileged-pod",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64) kubernetes/93248f9"
+        },
+        "response": {
+          "code": 404,
+          "status": "Failure"
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Работа с привилегированными ресурсами",
+          "Действие пользователя с правами system:masters",
+          "Действие в неймспейсе secure-ops",
+          "Действие пользователя minikube-user"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:36.277809Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/secure-ops/pods?fieldManager=kubectl-client-side-apply&fieldValidation=Strict",
+          "resource": "pods",
+          "namespace": "secure-ops",
+          "name": null,
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64) kubernetes/93248f9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Действие пользователя с правами system:masters",
+          "Действие в неймспейсе secure-ops",
+          "Создание пода",
+          "Действие пользователя minikube-user"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:36.277809Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/secure-ops/pods?fieldManager=kubectl-client-side-apply&fieldValidation=Strict",
+          "resource": "pods",
+          "namespace": "secure-ops",
+          "name": "privileged-pod",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64) kubernetes/93248f9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "",
+          "pod-security.kubernetes.io/enforce-policy": "privileged:latest"
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Работа с привилегированными ресурсами",
+          "Create операция",
+          "Действие пользователя с правами system:masters",
+          "Действие в неймспейсе secure-ops",
+          "Создание пода",
+          "Действие пользователя minikube-user"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:36.287895Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/secure-ops/pods/privileged-pod/binding",
+          "resource": "pods",
+          "namespace": "secure-ops",
+          "name": "privileged-pod",
+          "subresource": "binding"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Работа с привилегированными ресурсами",
+          "Create операция",
+          "Действие в неймспейсе secure-ops",
+          "Создание пода"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:36.287895Z",
+        "user": {
+          "username": "system:kube-scheduler",
+          "groups": [
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/secure-ops/pods/privileged-pod/binding",
+          "resource": "pods",
+          "namespace": "secure-ops",
+          "name": "privileged-pod",
+          "subresource": "binding"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kube-scheduler/v1.34.0 (linux/amd64) kubernetes/f28b4c9/scheduler"
+        },
+        "response": {
+          "code": 201,
+          "status": "Success"
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": "RBAC: allowed by ClusterRoleBinding \"system:kube-scheduler\" of ClusterRole \"system:kube-scheduler\" toUser \"system:kube-scheduler\""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Работа с привилегированными ресурсами",
+          "Create операция",
+          "Действие в неймспейсе secure-ops",
+          "Создание пода"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:36.466888Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/secure-ops/serviceaccounts/default/token",
+          "resource": "serviceaccounts",
+          "namespace": "secure-ops",
+          "name": "default",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Действие в неймспейсе secure-ops"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:36.466888Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "create",
+          "requestURI": "/api/v1/namespaces/secure-ops/serviceaccounts/default/token",
+          "resource": "serviceaccounts",
+          "namespace": "secure-ops",
+          "name": "default",
+          "subresource": "token"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 201,
+          "status": null
+        },
+        "annotations": {
+          "authentication.kubernetes.io/issued-credential-id": "JTI=2a3d144d-8163-4483-a031-f87bfb7c6f22",
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Create операция",
+          "Действие в неймспейсе secure-ops"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:36.707362Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "get",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/coredns-66bc5c9577-x9d7s/exec?command=cat&command=%2Fetc%2Fresolv.conf&container=coredns&stderr=true&stdout=true",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s",
+          "subresource": "exec"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64) kubernetes/93248f9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Действие пользователя с правами system:masters",
+          "Действие пользователя minikube-user"
+        ]
+      },
+      {
+        "stage": "ResponseStarted",
+        "timestamp": "2025-12-08T18:52:36.707362Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "get",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/coredns-66bc5c9577-x9d7s/exec?command=cat&command=%2Fetc%2Fresolv.conf&container=coredns&stderr=true&stdout=true",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s",
+          "subresource": "exec"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64) kubernetes/93248f9"
+        },
+        "response": {
+          "code": 101,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Действие пользователя с правами system:masters",
+          "Действие пользователя minikube-user"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:36.707362Z",
+        "user": {
+          "username": "minikube-user",
+          "groups": [
+            "system:masters",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "get",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/coredns-66bc5c9577-x9d7s/exec?command=cat&command=%2Fetc%2Fresolv.conf&container=coredns&stderr=true&stdout=true",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s",
+          "subresource": "exec"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.1"
+          ],
+          "userAgent": "kubectl.exe/v1.34.1 (windows/amd64) kubernetes/93248f9"
+        },
+        "response": {
+          "code": 101,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "high",
+        "suspicious_reasons": [
+          "Действие пользователя с правами system:masters",
+          "Действие пользователя minikube-user"
+        ]
+      }
+    ],
+    "medium_risk_events": [
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:23.796080Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/storage-provisioner/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "storage-provisioner",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:23.796080Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/storage-provisioner/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "storage-provisioner",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.532650Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/events/storage-provisioner.187f522fbc94302c",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "storage-provisioner.187f522fbc94302c",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.532650Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/events/storage-provisioner.187f522fbc94302c",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "storage-provisioner.187f522fbc94302c",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:24.933684Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/coredns-66bc5c9577-x9d7s/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:24.933684Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/coredns-66bc5c9577-x9d7s/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:27.336504Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/coredns-66bc5c9577-x9d7s/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:27.336504Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/coredns-66bc5c9577-x9d7s/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:27.366954Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/storage-provisioner/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "storage-provisioner",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:27.366954Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/storage-provisioner/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "storage-provisioner",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:28.229675Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/etcd-minikube/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "etcd-minikube",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:28.229675Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/etcd-minikube/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "etcd-minikube",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:28.373257Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/etcd-minikube/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "etcd-minikube",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:28.373257Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/pods/etcd-minikube/status",
+          "resource": "pods",
+          "namespace": "kube-system",
+          "name": "etcd-minikube",
+          "subresource": "status"
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:31.828974Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/events/coredns-66bc5c9577-x9d7s.187f523191fce88b",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s.187f523191fce88b",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:31.828974Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/events/coredns-66bc5c9577-x9d7s.187f523191fce88b",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s.187f523191fce88b",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "RequestReceived",
+        "timestamp": "2025-12-08T18:52:41.812170Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/events/coredns-66bc5c9577-x9d7s.187f523191fce88b",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s.187f523191fce88b",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": null,
+          "status": null
+        },
+        "annotations": {},
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      },
+      {
+        "stage": "ResponseComplete",
+        "timestamp": "2025-12-08T18:52:41.812170Z",
+        "user": {
+          "username": "system:node:minikube",
+          "groups": [
+            "system:nodes",
+            "system:authenticated"
+          ]
+        },
+        "action": {
+          "verb": "patch",
+          "requestURI": "/api/v1/namespaces/kube-system/events/coredns-66bc5c9577-x9d7s.187f523191fce88b",
+          "resource": "events",
+          "namespace": "kube-system",
+          "name": "coredns-66bc5c9577-x9d7s.187f523191fce88b",
+          "subresource": null
+        },
+        "source": {
+          "sourceIPs": [
+            "192.168.49.2"
+          ],
+          "userAgent": "kubelet/v1.34.0 (linux/amd64) kubernetes/f28b4c9"
+        },
+        "response": {
+          "code": 200,
+          "status": null
+        },
+        "annotations": {
+          "authorization.k8s.io/decision": "allow",
+          "authorization.k8s.io/reason": ""
+        },
+        "criticality": "medium",
+        "suspicious_reasons": [
+          "Общий анализ активности"
+        ]
+      }
+    ],
+    "low_risk_events": []
+  }
+}

@@ -1,0 +1,132 @@
+@startuml
+
+title Контейнерная диаграмма системы PropDevelopment (с новыми сервисами и аварийным доступом)
+
+' Пользователи
+actor Клиент
+actor Собственник
+actor Менеджер
+actor "Бизнес-аналитик"
+actor "Аналитик BI"
+actor Бухгалтер
+
+' Внешние системы
+cloud "Поставщик ЖКХ"
+cloud "Платёжная система"
+cloud "Гос.регистрация"
+cloud "Интеллектуальный домофон"
+cloud "Интеллектуальный шлагбаум"
+
+rectangle PropDevelopment {
+  rectangle "Клиентские сервисы" {
+    [Витрина продаж]
+    [client-mart-app]
+    database "client-mart-db"
+
+    [client-crm-app]
+    database "crm-db"
+
+    [client-mart-estate-app]
+    database "client-mart-estate-db"
+
+    [client-tour-app]
+    database "client-tour-db"
+  }
+
+  [auth-service-1]
+  database "auth-db-1"
+
+  rectangle "Сервисы собственников" {
+    [Витрина сервисов]
+    [tenant-core-app]
+    database "tenant-core-db"
+
+    [CRM]
+    database "crm-tenant-db"
+
+    ' Новый сервис для управления умным доступом
+    [smart-access-service]
+    database "smart-access-db"
+
+    ' Аварийный доступ
+    [emergency-access-service]
+    database "emergency-access-db"
+  }
+
+  [Active Directory]
+  [accountant-service-1]
+
+  [Хранилище данных]
+  database "DWH Хранилище"
+}
+
+' Связи с пользователями
+Клиент --> [Витрина продаж]
+Собственник --> [Витрина сервисов]
+Менеджер --> [Витрина продаж]
+"Бизнес-аналитик" --> [Хранилище данных]
+"Аналитик BI" --> [Хранилище данных]
+Бухгалтер --> [accountant-service-1]
+
+' Внутренние связи
+[Витрина продаж] --> [auth-service-1]
+[Витрина продаж] --> [client-mart-app]
+[Витрина продаж] --> [client-crm-app]
+[Витрина продаж] --> [client-tour-app]
+[Витрина продаж] --> [client-mart-estate-app]
+
+[client-mart-app] --> "client-mart-db"
+[client-crm-app] --> "crm-db"
+[auth-service-1] --> "auth-db-1"
+[accountant-service-1] --> "auth-db-1"
+[accountant-service-1] --> "Active Directory"
+[tenant-core-app] --> "tenant-core-db"
+[CRM] --> "crm-tenant-db"
+[client-crm-app] --> "client-tour-app"
+[client-crm-app] --> "Active Directory"
+[Хранилище данных] --> "Active Directory"
+[CRM] --> "Active Directory"
+[client-tour-app] --> "client-tour-db"
+[client-mart-estate-app] --> "client-mart-estate-db"
+
+' Новые связи для сервисов собственников
+[Витрина сервисов] --> [tenant-core-app]
+[Витрина сервисов] --> [auth-service-1]
+[Витрина сервисов] --> [smart-access-service]
+
+
+[smart-access-service]-->"smart-access-db"
+[emergency-access-service]-->"emergency-access-db"
+
+' Аварийные связи
+[smart-access-service]  --> [emergency-access-service]
+
+' Внешние интеграции
+[tenant-core-app] --> "Платёжная система"
+[tenant-core-app] --> "Поставщик ЖКХ"
+[client-mart-app] --> "Гос.регистрация"
+
+' Новые внешние интеграции для умного дома
+[smart-access-service] --> "Интеллектуальный домофон"
+[emergency-access-service] --> "Интеллектуальный домофон"
+
+[smart-access-service] --> "Интеллектуальный шлагбаум"
+[emergency-access-service] --> "Интеллектуальный шлагбаум"
+
+' Связи с хранилищем данных
+"client-mart-estate-db" --> [Хранилище данных]
+"crm-db" --> [Хранилище данных]
+"tenant-core-db" --> [Хранилище данных]
+"smart-access-db" --> [Хранилище данных]
+"emergency-access-db" --> [Хранилище данных]
+
+[Хранилище данных] --> "DWH Хранилище"
+
+legend right
+  | Цвет | Описание |
+  | <color:#000000>чёрный</color> | основные связи |
+  | <color:#FF0000>красный</color> | аварийные связи |
+  | пунктир | резервные связи |
+end legend
+
+@enduml
