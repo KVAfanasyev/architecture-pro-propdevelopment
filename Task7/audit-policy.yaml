@@ -1,0 +1,32 @@
+apiVersion: audit.k8s.io/v1
+kind: Policy
+rules:
+  # Аудит создания, изменения и удаления Pod
+  - level: RequestResponse
+    resources:
+      - group: ""
+        resources: ["pods"]
+    namespaces: ["audit-zone"]
+    verbs: ["create", "update", "delete", "patch"]
+  
+  # Аудит нарушений безопасности
+  - level: Metadata
+    resources:
+      - group: ""
+        resources: ["pods"]
+    namespaces: ["audit-zone"]
+    verbs: ["create"]
+  
+  # Аудит событий admission controllers
+  - level: Request
+    resources:
+      - group: "admissionregistration.k8s.io"
+        resources: ["validatingwebhookconfigurations", "mutatingwebhookconfigurations"]
+    verbs: ["create", "update", "delete"]
+  
+  # Аудит событий Gatekeeper
+  - level: Metadata
+    resources:
+      - group: "constraints.gatekeeper.sh"
+        resources: ["*"]
+    verbs: ["*"]
